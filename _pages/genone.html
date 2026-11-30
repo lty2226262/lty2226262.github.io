@@ -1,0 +1,769 @@
+---
+layout: null
+title: "GenOne"
+permalink: /genone/
+author_profile: false
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A shared scene representation for multi-camera driving videos."
+    />
+    <meta name="theme-color" content="#fafaf7" />
+    <meta
+      property="og:title"
+      content="GenOne — A shared scene representation"
+    />
+    <meta
+      property="og:description"
+      content="A shared scene representation for multi-camera driving videos."
+    />
+    <meta property="og:image" content="https://lty2226262.github.io/static/genone/day-front.jpg" />
+    <link rel="canonical" href="https://lty2226262.github.io/genone/" />
+    <meta property="og:url" content="https://lty2226262.github.io/genone/" />
+    <title>GenOne — A shared scene representation</title>
+    <link rel="icon" href="/static/genone/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/static/css/genone.css?v=20261130-15" />
+    <script src="/static/genone/reconstruction-config.js" defer></script>
+    <script src="/static/js/genone.js?v=20261130-10" data-media-base="/static/genone/" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#generation">Skip to results</a>
+    <header class="topbar wrap">
+      <a class="wordmark" href="#" aria-label="GenOne home"
+        >GenOne<span class="brand-dot" aria-hidden="true">.</span></a
+      >
+      <div class="topbar-tools">
+        <div class="affiliations" role="group" aria-label="Affiliated institutions">
+          <img class="affiliation-hkust" src="/static/genone/affiliations/hkust.svg?v=2"
+            width="187" height="60"
+            alt="The Hong Kong University of Science and Technology (HKUST)" />
+          <img class="affiliation-deeproute" src="/static/genone/affiliations/deeproute.png?v=2"
+            width="264" height="34" alt="DeepRoute.ai" />
+          <img class="affiliation-tsinghua" src="/static/genone/affiliations/tsinghua.png?v=2"
+            width="180" height="58" alt="Tsinghua University (THU)" />
+        </div>
+        <nav aria-label="Main navigation">
+          <a href="#reconstruction">Results</a>
+          <a data-arxiv-link role="link" aria-disabled="true" title="arXiv link coming soon"
+            >Paper</a
+          >
+          <a data-code-link role="link" aria-disabled="true" title="Code coming soon"
+            >Code</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="intro" aria-labelledby="title">
+        <div class="intro-title">
+          <h1 id="title">Gen<span>One</span></h1>
+        </div>
+        <div class="intro-copy">
+          <p class="headline">
+            A shared scene representation for multi-camera driving videos.
+          </p>
+        </div>
+        <div class="authors">
+          <ul class="author-list" aria-label="Authors">
+            <li><a href="https://scholar.google.com/citations?user=NAt3vgcAAAAJ&amp;hl=en" target="_blank" rel="noopener">Tianyu Liu</a><sup>1,2</sup></li>
+            <li><a href="https://scholar.google.com/citations?user=liaSLT8AAAAJ&amp;hl=en" target="_blank" rel="noopener">Kunming Luo</a><sup>1</sup></li>
+            <li><a href="https://scholar.google.com/citations?user=pgOy3m4AAAAJ&amp;hl=en" target="_blank" rel="noopener">Weitao Xiong</a><sup>3</sup></li>
+            <li><a href="https://scholar.google.com/citations?user=3SIkncUAAAAJ&amp;hl=en" target="_blank" rel="noopener">Yingshuang Zou</a><sup>1</sup></li>
+            <li><a href="https://scholar.google.com/citations?user=cRpteW4AAAAJ&amp;hl=en" target="_blank" rel="noopener">Jiahao Lu</a><sup>1</sup></li>
+            <li><a href="https://scholar.google.com/citations?user=yFe0g2wAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener">Jiayi Xu</a><sup>1,2</sup></li>
+            <li><a href="https://scholar.google.com/citations?user=Y8AU3RkAAAAJ&amp;hl=en" target="_blank" rel="noopener">Zekai Gu</a><sup>1</sup></li>
+            <li><a href="https://scholar.google.com/citations?user=YAdDCr0AAAAJ&amp;hl=en" target="_blank" rel="noopener">Haiping Wang</a><sup>1</sup></li>
+            <li><span>Wei Wu</span><sup>2</sup></li>
+            <li><a href="https://scholar.google.com/citations?user=gg51qZYAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener">Maosheng Ye</a><sup>2</sup></li>
+            <li><a href="https://scholar.google.com/citations?user=eLh6WMAAAAAJ&amp;hl=en" target="_blank" rel="noopener">Tongyi Cao</a><sup>2</sup></li>
+            <li><a href="https://scholar.google.com/citations?user=yRAHVcgAAAAJ&amp;hl=en" target="_blank" rel="noopener">Yuan Liu</a><sup>1,*</sup></li>
+            <li><a href="https://scholar.google.com/citations?user=XhyKVFMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Ping Tan</a><sup>1,*</sup></li>
+          </ul>
+          <p class="author-affiliations">
+            <span title="The Hong Kong University of Science and Technology"><sup>1</sup> HKUST</span>
+            <span><sup>2</sup> DeepRoute.AI</span>
+            <span title="Tsinghua University"><sup>3</sup> Tsinghua University</span>
+            <span>* Corresponding authors</span>
+          </p>
+        </div>
+        <div class="resource-links">
+          <a data-arxiv-link role="link" aria-disabled="true" title="arXiv link coming soon">
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false">
+              <path d="M6 2.5h6L15.5 6v11.5h-11v-15Z" />
+              <path d="M11.5 2.5v4h4M7 10h6M7 13h6" />
+            </svg>
+            <span>Paper</span>
+          </a>
+          <a data-code-link role="link" aria-disabled="true" title="Code coming soon">
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false">
+              <path d="m6.5 5.5-4 4.5 4 4.5m7-9 4 4.5-4 4.5M11.5 3l-3 14" />
+            </svg>
+            <span>Code<span class="resource-status">(Coming soon)</span></span>
+          </a>
+          <a role="link" aria-disabled="true">
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false">
+              <path d="m10 2.5 7 4v7l-7 4-7-4v-7Zm-7 4 7 4 7-4M10 10.5v7" />
+            </svg>
+            <span>Checkpoints<span class="resource-status">(Coming soon)</span></span>
+          </a>
+        </div>
+      </section>
+
+      <section
+        id="method"
+        class="section method-section"
+        aria-labelledby="method-title"
+      >
+        <div class="method-overview">
+          <div class="method-copy">
+            <h2 id="method-title" class="sr-only">Scene representation</h2>
+            <details class="abstract-disclosure">
+              <summary>
+                <span class="abstract-heading">
+                  <strong>
+                    <span class="summary-short">TL;DR</span>
+                    <span class="summary-full">Abstract</span>
+                  </strong>
+                  <span class="abstract-action" aria-hidden="true">
+                    <span class="summary-short">Abstract +</span>
+                    <span class="summary-full">TL;DR −</span>
+                  </span>
+                </span>
+                <span class="tldr summary-short">
+                  Multiple cameras observe overlapping parts of the same dynamic
+                  driving scene. GenOne uses a Q-Former to aggregate
+                  synchronized observations into a shared sequence of scene
+                  tokens. An SRT-style decoder, conditioned on camera rays and
+                  timestamps, reconstructs multi-camera videos from this
+                  representation. Conditional flow matching generates new scenes
+                  directly in the same token space.
+                </span>
+              </summary>
+              <p class="abstract-text">
+                Multi-camera video generation is essential for driving world
+                models. However, existing methods typically generate a separate
+                video representation for each camera, repeatedly synthesizing
+                overlapping scene content while requiring additional mechanisms
+                to maintain cross-view consistency, which introduces substantial
+                redundancy and computational overhead. We present GenOne, a
+                generate once, render multiple views framework that replaces
+                separate camera-specific video representations with a compact,
+                unified global scene-token representation. By representing
+                shared scene content only once, GenOne greatly reduces the
+                number of tokens required for generation, decoupling the
+                generative cost from the number of output cameras. To achieve
+                this, we develop a scene tokenizer that consolidates
+                multi-camera videos into shared scene tokens, which can be
+                decoded into multiview videos. We further train a flow-matching
+                model to generate these global scene tokens for efficient
+                multiview video generation. Experiments demonstrate that GenOne
+                substantially accelerates multiview video generation with
+                competitive visual quality.
+              </p>
+            </details>
+            <div
+              class="method-stages"
+              role="group"
+              aria-label="Animation stages"
+            >
+              <button data-method-time="0" aria-pressed="true">
+                Scene tokens
+              </button>
+              <button data-method-time="2" aria-pressed="false">
+                Generate
+              </button>
+              <button data-method-time="4.4" aria-pressed="false">
+                Render
+              </button>
+            </div>
+          </div>
+          <div class="representation-player">
+            <div class="representation-frame">
+              <canvas
+                id="representation-canvas"
+                width="1840"
+                height="780"
+                role="img"
+                aria-label="Shared scene tokens used for generation and multi-camera rendering"
+              ></canvas>
+              <span
+                class="media-message"
+                id="representation-message"
+                role="status"
+                hidden
+              ></span>
+            </div>
+            <div class="transport">
+              <button
+                id="representation-play"
+                class="play-button"
+                aria-label="Play representation animation"
+              >
+                Play
+              </button>
+              <input
+                id="representation-time"
+                type="range"
+                min="0"
+                max="8.9"
+                step="0.1"
+                value="0"
+                aria-label="Seek representation animation"
+              />
+            </div>
+            <video
+              id="representation-video"
+              class="source-video"
+              controlslist="nodownload"
+              muted
+              playsinline
+              loop
+              preload="metadata"
+              aria-hidden="true"
+              tabindex="-1"
+            ></video>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="reconstruction"
+        class="explorer section"
+        aria-labelledby="reconstruction-title"
+      >
+        <div class="section-heading reconstruction-heading">
+          <h2 id="reconstruction-title">Reconstruction</h2>
+          <div
+            class="tabs compact"
+            role="group"
+            aria-label="Reconstruction comparison"
+          >
+            <button data-recon-kind="gt" aria-pressed="false">GT</button>
+            <button data-recon-kind="recon" aria-pressed="true">
+              Reconstruction
+            </button>
+          </div>
+        </div>
+        <div class="reconstruction-toolbar">
+          <div
+            class="tabs dataset-tabs"
+            role="group"
+            aria-label="Reconstruction dataset"
+          >
+            <button data-recon-dataset="physicalai" aria-pressed="true">
+              Cosmos
+            </button>
+            <button data-recon-dataset="waymo" aria-pressed="false">
+              Waymo
+            </button>
+            <button data-recon-dataset="argoverse" aria-pressed="false">
+              Argoverse
+            </button>
+          </div>
+          <div
+            class="token-comparison"
+            role="group"
+            aria-label="Shared scene latent token count relative to per-camera VAE latents, at matching resolution and clip length"
+          >
+            <span class="token-comparison-label">Latent token count</span>
+            <div class="token-stat">
+              <strong id="recon-wan22-ratio">0.25<span>×</span></strong>
+              <span class="token-reference">vs. Wan 2.2 VAE</span>
+            </div>
+            <div class="token-stat">
+              <strong id="recon-wan21-ratio">0.0625<span>×</span></strong>
+              <span class="token-reference">vs. Wan 2.1 VAE</span>
+            </div>
+          </div>
+        </div>
+        <div class="explorer-top">
+          <div
+            class="tabs recon-tabs"
+            role="group"
+            aria-label="Reconstruction scene"
+          >
+            <button data-recon="merge" aria-pressed="true">Merging</button>
+            <button data-recon="waterfront" aria-pressed="false">
+              Waterfront
+            </button>
+            <button data-recon="residential" aria-pressed="false">
+              Residential
+            </button>
+            <button data-recon="roadworks" aria-pressed="false">
+              Roadworks
+            </button>
+            <button data-recon="junction" aria-pressed="false">Junction</button>
+            <button data-recon="night" aria-pressed="false">Nighttime</button>
+          </div>
+        </div>
+        <div class="viewer-body">
+          <div class="main-view">
+            <canvas
+              id="recon-canvas"
+              width="864"
+              height="480"
+              role="img"
+              aria-label="All seven synchronized reconstructed camera views"
+            ></canvas>
+            <span
+              class="media-message"
+              id="recon-message"
+              role="status"
+              hidden
+            ></span>
+          </div>
+          <aside class="view-aside">
+            <div class="aside-heading">
+              <span class="micro">Camera rig</span>
+            </div>
+            <div
+              class="rig"
+              id="recon-rig"
+              role="img"
+              aria-label="Seven-camera layout around the vehicle"
+            >
+              <div id="recon-physical-rig">
+                <svg class="rig-lines" viewBox="0 0 240 230" aria-hidden="true">
+                  <g fill="none" stroke="#deded7" stroke-width="1">
+                    <path
+                      d="M120 114L120 25M120 114L34 64M120 114L206 64M120 114L35 183M120 114L205 183M120 114L120 212"
+                    />
+                    <circle cx="120" cy="114" r="62" stroke-dasharray="2 5" />
+                  </g>
+                  <g fill="#f1f1eb" stroke="#aaa99e" stroke-width="1.4">
+                    <rect x="105" y="84" width="30" height="60" rx="9" />
+                    <path d="M109 98Q120 92 131 98L129 109H111Z" />
+                    <path d="M110 127H130L131 136H109Z" />
+                  </g>
+                  <path d="M117 77L120 73L123 77" fill="none" stroke="#555" />
+                </svg>
+                <span class="rig-label rig-front">Front</span>
+                <span class="rig-label rig-tele">Tele</span>
+                <span class="rig-label rig-left">Left</span>
+                <span class="rig-label rig-right">Right</span>
+                <span class="rig-label rig-rear-left">Rear left</span>
+                <span class="rig-label rig-rear">Rear</span>
+                <span class="rig-label rig-rear-right">Rear right</span>
+              </div>
+              <img id="recon-rig-image" class="rig-diagram" alt="" hidden />
+            </div>
+          </aside>
+        </div>
+        <div class="transport">
+          <button
+            id="recon-play"
+            class="play-button"
+            aria-label="Play reconstruction"
+          >
+            Play</button
+          ><input
+            id="recon-time"
+            type="range"
+            min="0"
+            max="12.8"
+            step="0.1"
+            value="0"
+            aria-label="Seek reconstruction"
+          />
+        </div>
+        <p id="recon-note" class="caption" hidden>
+          Fine-tuned on this dataset.
+        </p>
+        <details id="recon-results" class="quantitative-results">
+          <summary>
+            <span>Quantitative results</span>
+            <span class="results-summary-meta">
+              <span>Cosmos</span>
+              <span class="results-expand" aria-hidden="true"></span>
+            </span>
+          </summary>
+          <div class="results-panel">
+            <div class="results-toolbar">
+              <span>Tables 1–2</span>
+              <div
+                class="tabs compact"
+                role="group"
+                aria-label="Quantitative evaluation environment"
+              >
+                <button data-recon-environment="static" aria-pressed="true">
+                  Static
+                </button>
+                <button data-recon-environment="dynamic" aria-pressed="false">
+                  Dynamic
+                </button>
+              </div>
+            </div>
+            <div
+              class="results-scroll"
+              role="region"
+              aria-label="Reconstruction results table"
+              tabindex="0"
+            >
+              <table class="results-table">
+                <caption id="recon-results-caption" class="sr-only">
+                  Cosmos static-scene reconstruction and multi-view consistency.
+                  Values from Tables 1 and 2 of the paper.
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Method</th>
+                    <th scope="col" title="Latent scalars per input pixel">
+                      Floats / pixel <span>↓</span>
+                    </th>
+                    <th scope="col">PSNR <span>↑</span></th>
+                    <th scope="col">SSIM <span>↑</span></th>
+                    <th scope="col">LPIPS <span>↓</span></th>
+                    <th scope="col" title="Multi-view consistency error">
+                      MEt3R <span>↓</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-result-method="4dgt">
+                    <th scope="row">
+                      <a
+                        href="https://4dgt.github.io/"
+                        target="_blank"
+                        rel="noopener"
+                        >4DGT</a
+                      >
+                    </th>
+                    <td>75.00</td>
+                    <td data-static="20.26" data-dynamic="18.93">20.26</td>
+                    <td data-static="0.56" data-dynamic="0.53">0.56</td>
+                    <td data-static="0.48" data-dynamic="0.50">0.48</td>
+                    <td data-static="0.7558" data-dynamic="0.7526">0.7558</td>
+                  </tr>
+                  <tr data-result-method="movies">
+                    <th scope="row">
+                      <a
+                        href="https://chenguolin.github.io/projects/MoVieS/"
+                        target="_blank"
+                        rel="noopener"
+                        >MoVieS</a
+                      >
+                    </th>
+                    <td>10.74</td>
+                    <td data-static="25.92" data-dynamic="25.15">25.92</td>
+                    <td data-static="0.77" data-dynamic="0.76">0.77</td>
+                    <td data-static="0.25" data-dynamic="0.24">0.25</td>
+                    <td data-static="0.5909" data-dynamic="0.5693">0.5909</td>
+                  </tr>
+                  <tr data-result-method="gld">
+                    <th scope="row">
+                      <a
+                        href="https://cvlab-kaist.github.io/GLD/"
+                        target="_blank"
+                        rel="noopener"
+                        >GLD</a
+                      >
+                    </th>
+                    <td>7.83</td>
+                    <td data-static="24.57" data-dynamic="23.49">24.57</td>
+                    <td data-static="0.65" data-dynamic="0.64">0.65</td>
+                    <td data-static="0.33" data-dynamic="0.34">0.33</td>
+                    <td data-static="0.7801" data-dynamic="0.7804">0.7801</td>
+                  </tr>
+                  <tr data-result-method="scenetok">
+                    <th scope="row">
+                      <a
+                        href="https://vip.mpi-inf.mpg.de/scenetok/"
+                        target="_blank"
+                        rel="noopener"
+                        >SceneTok</a
+                      >
+                    </th>
+                    <td>0.0152</td>
+                    <td data-static="21.88" data-dynamic="—">21.88</td>
+                    <td data-static="0.59" data-dynamic="—">0.59</td>
+                    <td data-static="0.43" data-dynamic="—">0.43</td>
+                    <td data-static="0.6161" data-dynamic="—">0.6161</td>
+                  </tr>
+                  <tr class="results-ours" data-result-method="genone">
+                    <th scope="row">GenOne</th>
+                    <td>0.0128</td>
+                    <td data-static="30.52" data-dynamic="29.07">30.52</td>
+                    <td data-static="0.86" data-dynamic="0.86">0.86</td>
+                    <td data-static="0.17" data-dynamic="0.16">0.17</td>
+                    <td data-static="0.5601" data-dynamic="0.5303">0.5601</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <span class="results-scroll-hint" aria-hidden="true">↔</span>
+          </div>
+        </details>
+        <video
+          id="recon-video"
+          class="source-video"
+          controlslist="nodownload"
+          muted
+          playsinline
+          loop
+          preload="none"
+          aria-hidden="true"
+          tabindex="-1"
+        ></video>
+      </section>
+
+      <section
+        id="generation"
+        class="explorer section"
+        aria-label="Explore generated camera views"
+      >
+        <div class="section-heading">
+          <h2>Generation</h2>
+        </div>
+        <div class="generation-tasks tabs" role="group" aria-label="Generation task">
+          <button data-generation-task="image" aria-pressed="true">
+            Images → Video
+          </button>
+          <button data-generation-task="lowres" aria-pressed="false">
+            96p Video → 480p Video
+          </button>
+          <button data-generation-task="sparse" aria-pressed="false">
+            3-cam video → 7-cam video
+          </button>
+        </div>
+        <div class="explorer-top">
+          <div class="tabs scene-tabs" role="group" aria-label="Driving scene">
+            <button data-scene="traffic" aria-pressed="true">Intersection</button>
+            <button data-scene="overcast" aria-pressed="false">Overcast</button>
+            <button data-scene="night" aria-pressed="false">Nighttime</button>
+            <button data-scene="rural" aria-pressed="false">Rural road</button>
+            <button data-scene="sunset" aria-pressed="false">
+              Golden hour
+            </button>
+            <button data-scene="day" aria-pressed="false">Daytime</button>
+          </div>
+        </div>
+        <div class="viewer-body generation-viewer">
+          <div class="main-view generation-stage" style="--comparison-position: 50%">
+            <canvas
+              id="scene-canvas"
+              width="864"
+              height="480"
+              role="img"
+              aria-label="All seven synchronized generated camera views"
+              >Your browser does not support the video canvas.</canvas
+            >
+            <div class="comparison-overlay" id="generation-comparison" hidden>
+              <div class="comparison-input">
+                <canvas id="generation-input-canvas" width="864" height="480" role="img"
+                  aria-label="Seven synchronized low-resolution input camera views, revealed to the left of the divider"></canvas>
+              </div>
+              <span class="comparison-label comparison-label-input">Input <span>176 × 96</span></span>
+              <span class="comparison-label comparison-label-output">Output <span>864 × 480</span></span>
+              <span class="comparison-view" id="generation-comparison-view" role="status">All 7 views</span>
+              <input id="generation-compare" class="comparison-range" type="range"
+                min="0" max="100" step="1" value="50"
+                aria-label="Drag divider to compare input on the left and output on the right"
+                aria-valuetext="50% input, 50% output" />
+              <span class="comparison-divider" aria-hidden="true">
+                <span class="comparison-handle">
+                  <svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M8 3L3 8L8 13M16 3L21 8L16 13" />
+                  </svg>
+                </span>
+              </span>
+              <div class="comparison-overview" role="group"
+                aria-label="Seven output camera views; select a camera to compare" hidden>
+                <button class="comparison-thumbnail" type="button" data-generation-camera="0"
+                  aria-pressed="false" aria-controls="scene-canvas generation-input-canvas" disabled>
+                  <canvas width="144" height="80" aria-hidden="true"></canvas><span>Front</span>
+                </button>
+                <button class="comparison-thumbnail" type="button" data-generation-camera="1"
+                  aria-pressed="false" aria-controls="scene-canvas generation-input-canvas" disabled>
+                  <canvas width="144" height="80" aria-hidden="true"></canvas><span>Tele</span>
+                </button>
+                <button class="comparison-thumbnail" type="button" data-generation-camera="2"
+                  aria-pressed="false" aria-controls="scene-canvas generation-input-canvas" disabled>
+                  <canvas width="144" height="80" aria-hidden="true"></canvas><span>Left</span>
+                </button>
+                <button class="comparison-thumbnail" type="button" data-generation-camera="3"
+                  aria-pressed="false" aria-controls="scene-canvas generation-input-canvas" disabled>
+                  <canvas width="144" height="80" aria-hidden="true"></canvas><span>Right</span>
+                </button>
+                <button class="comparison-thumbnail" type="button" data-generation-camera="4"
+                  aria-pressed="false" aria-controls="scene-canvas generation-input-canvas" disabled>
+                  <canvas width="144" height="80" aria-hidden="true"></canvas><span>Rear left</span>
+                </button>
+                <button class="comparison-thumbnail" type="button" data-generation-camera="5"
+                  aria-pressed="false" aria-controls="scene-canvas generation-input-canvas" disabled>
+                  <canvas width="144" height="80" aria-hidden="true"></canvas><span>Rear</span>
+                </button>
+                <button class="comparison-thumbnail" type="button" data-generation-camera="6"
+                  aria-pressed="false" aria-controls="scene-canvas generation-input-canvas" disabled>
+                  <canvas width="144" height="80" aria-hidden="true"></canvas><span>Rear right</span>
+                </button>
+              </div>
+            </div>
+            <span
+              class="media-message"
+              id="scene-message"
+              role="status"
+              hidden
+            ></span>
+          </div>
+          <aside class="view-aside">
+            <div class="aside-heading">
+              <span class="micro">Object tracks</span>
+              <button id="generation-all-views" class="camera-reset" type="button"
+                aria-label="Show all seven camera views" aria-pressed="true"
+                aria-controls="scene-canvas generation-input-canvas" hidden>All views</button>
+            </div>
+            <div
+              class="rig"
+              role="group"
+              aria-label="Seven-camera layout around the vehicle"
+              hidden
+            >
+              <svg class="rig-lines" viewBox="0 0 240 230" aria-hidden="true">
+                <g fill="none" stroke="#deded7" stroke-width="1">
+                  <path
+                    d="M120 114L120 25M120 114L34 64M120 114L206 64M120 114L35 183M120 114L205 183M120 114L120 212"
+                  />
+                  <circle cx="120" cy="114" r="62" stroke-dasharray="2 5" />
+                </g>
+                <g fill="#f1f1eb" stroke="#aaa99e" stroke-width="1.4">
+                  <rect x="105" y="84" width="30" height="60" rx="9" />
+                  <path d="M109 98Q120 92 131 98L129 109H111Z" />
+                  <path d="M110 127H130L131 136H109Z" />
+                </g>
+                <path d="M117 77L120 73L123 77" fill="none" stroke="#555" />
+              </svg>
+              <button class="rig-label rig-front" type="button" data-generation-camera="0" aria-pressed="false" aria-controls="scene-canvas generation-input-canvas" disabled>Front</button>
+              <button class="rig-label rig-tele" type="button" data-generation-camera="1" aria-pressed="false" aria-controls="scene-canvas generation-input-canvas" disabled>Tele</button>
+              <button class="rig-label rig-left" type="button" data-generation-camera="2" aria-pressed="false" aria-controls="scene-canvas generation-input-canvas" disabled>Left</button>
+              <button class="rig-label rig-right" type="button" data-generation-camera="3" aria-pressed="false" aria-controls="scene-canvas generation-input-canvas" disabled>Right</button>
+              <button class="rig-label rig-rear-left" type="button" data-generation-camera="4" aria-pressed="false" aria-controls="scene-canvas generation-input-canvas" disabled>Rear left</button>
+              <button class="rig-label rig-rear" type="button" data-generation-camera="5" aria-pressed="false" aria-controls="scene-canvas generation-input-canvas" disabled>Rear</button>
+              <button class="rig-label rig-rear-right" type="button" data-generation-camera="6" aria-pressed="false" aria-controls="scene-canvas generation-input-canvas" disabled>Rear right</button>
+            </div>
+            <div class="control-preview">
+              <canvas
+                id="control-canvas"
+                width="576"
+                height="320"
+                role="img"
+                aria-label="3D object control tracks"
+              ></canvas>
+              <p class="micro">3D boxes + class labels</p>
+            </div>
+            <div class="generation-legend" id="generation-legend" hidden>
+              <span class="input-key">3 input views</span>
+              <span>4 generated views</span>
+            </div>
+            <button
+              id="control-toggle"
+              class="control-toggle"
+              aria-pressed="true"
+            >
+              Object control <span aria-hidden="true">↗</span>
+            </button>
+          </aside>
+        </div>
+        <div class="transport">
+          <button
+            id="scene-play"
+            class="play-button"
+            aria-label="Play generated video"
+          >
+            Play
+          </button>
+          <input
+            id="scene-time"
+            type="range"
+            min="0"
+            max="3.2"
+            step="0.1"
+            value="0"
+            aria-label="Seek generated video"
+          />
+        </div>
+        <div class="caption">
+          <span id="generation-caption" aria-live="polite">Condition: first frames + object tracks.</span>
+        </div>
+        <video
+          id="scene-video"
+          class="source-video"
+          controlslist="nodownload"
+          muted
+          playsinline
+          loop
+          preload="metadata"
+          aria-hidden="true"
+          tabindex="-1"
+        ></video>
+      </section>
+
+      <section
+        id="runtime"
+        class="benchmark section"
+        aria-labelledby="runtime-title"
+      >
+        <div class="benchmark-heading">
+          <h2 id="runtime-title">Runtime</h2>
+          <div class="tabs compact" role="group" aria-label="Timing metric">
+            <button data-metric="sampling" aria-pressed="true">Sampling</button
+            ><button data-metric="total" aria-pressed="false">
+              End-to-end
+            </button>
+          </div>
+        </div>
+        <div class="benchmark-body">
+          <div class="benchmark-stat">
+            <strong id="speedup">10.4<span>×</span></strong
+            ><span id="speedup-label">faster sampling</span>
+            <p>vs. the per-view variant</p>
+          </div>
+          <div class="bars" aria-label="Aggregate GPU timing comparison">
+            <div class="bar-row" data-timing="0">
+              <span>Per-view variant</span>
+              <div class="bar-track"><i></i></div>
+              <output></output>
+            </div>
+            <div class="bar-row" data-timing="1">
+              <span>Cosmos 2.5</span>
+              <div class="bar-track"><i></i></div>
+              <output></output>
+            </div>
+            <div class="bar-row" data-timing="2">
+              <span>Cosmos 3</span>
+              <div class="bar-track"><i></i></div>
+              <output></output>
+            </div>
+            <div class="bar-row ours" data-timing="3">
+              <span>GenOne</span>
+              <div class="bar-track"><i></i></div>
+              <output></output>
+            </div>
+          </div>
+        </div>
+        <p class="source-note">
+          35 steps · NVIDIA H20 · GPU time summed across devices. Per-view
+          variant profiled for runtime only.
+          Paper, Table 3.
+        </p>
+      </section>
+
+      <footer>
+        <span>GenOne</span>
+        <p>Diffusion checkpoints: Coming soon.</p>
+        <a href="#">Back to top ↑</a>
+      </footer>
+    </main>
+
+    <noscript
+      ><p class="noscript">
+        JavaScript enables the interactive viewers.
+      </p></noscript
+    >
+  </body>
+</html>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 260">
+<title>Waymo camera rig</title>
+<circle cx="120" cy="134" r="76" fill="none" stroke="#deded7" stroke-dasharray="2 5"/>
+<path d="M120 134L119.5 49.0" fill="none" stroke="#deded7"/>
+<path d="M120 134L60.7 73.1" fill="none" stroke="#deded7"/>
+<path d="M120 134L179.3 73.1" fill="none" stroke="#deded7"/>
+<path d="M120 134L35.0 133.9" fill="none" stroke="#deded7"/>
+<path d="M120 134L205.0 134.2" fill="none" stroke="#deded7"/>
+<g fill="#f1f1eb" stroke="#aaa99e" stroke-width="1.4">
+<rect x="105" y="104" width="30" height="60" rx="9"/>
+<path d="M109 118Q120 112 131 118L129 129H111Z"/>
+<path d="M110 147H130L131 156H109Z"/></g>
+<path d="M117 97L120 93L123 97" fill="none" stroke="#555"/>
+<text x="119.3" y="27.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial,Helvetica,sans-serif" font-size="11" fill="#20211e">Front</text>
+<text x="45.3" y="57.3" text-anchor="middle" dominant-baseline="middle" font-family="Arial,Helvetica,sans-serif" font-size="11" fill="#20211e">Front left</text>
+<text x="194.6" y="57.3" text-anchor="middle" dominant-baseline="middle" font-family="Arial,Helvetica,sans-serif" font-size="11" fill="#20211e">Front right</text>
+<text x="4.0" y="133.9" text-anchor="start" dominant-baseline="middle" font-family="Arial,Helvetica,sans-serif" font-size="11" fill="#20211e">Side left</text>
+<text x="236.0" y="134.2" text-anchor="end" dominant-baseline="middle" font-family="Arial,Helvetica,sans-serif" font-size="11" fill="#20211e">Side right</text>
+</svg>
