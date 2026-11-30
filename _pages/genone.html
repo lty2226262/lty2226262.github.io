@@ -1,31 +1,175 @@
 ---
 layout: null
-title: "GenOne"
+title: 'GenOne: Generate Once, Render Multiple Views for Multi-Camera Driving Video Generation'
 permalink: /genone/
 author_profile: false
+description: GenOne generates multi-camera driving videos from shared scene tokens, combining a scene
+  tokenizer and flow matching for efficient driving world models.
+image: /static/genone/day-front.jpg
+image_alt: Front camera view of a daytime driving scene from GenOne
+research_authors:
+- name: Tianyu Liu
+  affiliations:
+  - 1
+  - 2
+  scholar: https://scholar.google.com/citations?user=NAt3vgcAAAAJ&hl=en
+- name: Kunming Luo
+  affiliations:
+  - 1
+  scholar: https://scholar.google.com/citations?user=liaSLT8AAAAJ&hl=en
+- name: Weitao Xiong
+  affiliations:
+  - 3
+  scholar: https://scholar.google.com/citations?user=pgOy3m4AAAAJ&hl=en
+- name: Yingshuang Zou
+  affiliations:
+  - 1
+  scholar: https://scholar.google.com/citations?user=3SIkncUAAAAJ&hl=en
+- name: Jiahao Lu
+  affiliations:
+  - 1
+  scholar: https://scholar.google.com/citations?user=cRpteW4AAAAJ&hl=en
+- name: Jiayi Xu
+  affiliations:
+  - 1
+  - 2
+  scholar: https://scholar.google.com/citations?user=yFe0g2wAAAAJ&hl=zh-CN
+- name: Zekai Gu
+  affiliations:
+  - 1
+  scholar: https://scholar.google.com/citations?user=Y8AU3RkAAAAJ&hl=en
+- name: Haiping Wang
+  affiliations:
+  - 1
+  scholar: https://scholar.google.com/citations?user=YAdDCr0AAAAJ&hl=en
+- name: Wei Wu
+  affiliations:
+  - 2
+- name: Maosheng Ye
+  affiliations:
+  - 2
+  scholar: https://scholar.google.com/citations?user=gg51qZYAAAAJ&hl=zh-CN
+- name: Tongyi Cao
+  affiliations:
+  - 2
+  scholar: https://scholar.google.com/citations?user=eLh6WMAAAAAJ&hl=en
+- name: Yuan Liu
+  affiliations:
+  - 1
+  scholar: https://scholar.google.com/citations?user=yRAHVcgAAAAJ&hl=en
+  corresponding: true
+- name: Ping Tan
+  affiliations:
+  - 1
+  scholar: https://scholar.google.com/citations?user=XhyKVFMAAAAJ&hl=en
+  corresponding: true
+institutions:
+- name: The Hong Kong University of Science and Technology
+  short_name: HKUST
+  url: https://ust.hk/
+- name: DeepRoute.AI
+  short_name: DeepRoute.AI
+  url: https://deeproute.ai/
+- name: Tsinghua University
+  short_name: Tsinghua University
+  url: https://www.tsinghua.edu.cn/
+abstract: Multi-camera video generation is essential for driving world models. However, existing
+  methods typically generate a separate video representation for each camera, repeatedly synthesizing
+  overlapping scene content while requiring additional mechanisms to maintain cross-view consistency,
+  which introduces substantial redundancy and computational overhead. We present GenOne, a generate
+  once, render multiple views framework that replaces separate camera-specific video representations
+  with a compact, unified global scene-token representation. By representing shared scene content
+  only once, GenOne greatly reduces the number of tokens required for generation, decoupling the
+  generative cost from the number of output cameras. To achieve this, we develop a scene tokenizer
+  that consolidates multi-camera videos into shared scene tokens, which can be decoded into multiview
+  videos. We further train a flow-matching model to generate these global scene tokens for efficient
+  multiview video generation. Experiments demonstrate that GenOne substantially accelerates multiview
+  video generation with competitive visual quality.
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    {% assign project_url = page.url | absolute_url %}
+    {% assign preview_url = page.image | absolute_url %}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="A shared scene representation for multi-camera driving videos."
-    />
+    <meta name="description" content="{{ page.description | escape }}" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#fafaf7" />
-    <meta
-      property="og:title"
-      content="GenOne — A shared scene representation"
-    />
-    <meta
-      property="og:description"
-      content="A shared scene representation for multi-camera driving videos."
-    />
-    <meta property="og:image" content="https://lty2226262.github.io/static/genone/day-front.jpg" />
-    <link rel="canonical" href="https://lty2226262.github.io/genone/" />
-    <meta property="og:url" content="https://lty2226262.github.io/genone/" />
-    <title>GenOne — A shared scene representation</title>
+    <link rel="canonical" href="{{ project_url }}" />
+    <title>{{ page.title | escape }}</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GenOne" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="{{ page.title | escape }}" />
+    <meta property="og:description" content="{{ page.description | escape }}" />
+    <meta property="og:url" content="{{ project_url }}" />
+    <meta property="og:image" content="{{ preview_url }}" />
+    <meta property="og:image:width" content="576" />
+    <meta property="og:image:height" content="320" />
+    <meta property="og:image:alt" content="{{ page.image_alt | escape }}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{ page.title | escape }}" />
+    <meta name="twitter:description" content="{{ page.description | escape }}" />
+    <meta name="twitter:image" content="{{ preview_url }}" />
+    <meta name="twitter:image:alt" content="{{ page.image_alt | escape }}" />
+    <meta name="citation_title" content="{{ page.title | escape }}" />
+    {% for researcher in page.research_authors %}
+    <meta name="citation_author" content="{{ researcher.name | escape }}" />
+    {% endfor %}
+    <meta name="citation_language" content="en" />
+    <meta name="citation_abstract_html_url" content="{{ project_url }}" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": {{ project_url | jsonify }},
+            "url": {{ project_url | jsonify }},
+            "name": {{ page.title | jsonify }},
+            "description": {{ page.description | jsonify }},
+            "inLanguage": "en",
+            "mainEntity": { "@id": {{ project_url | append: '#research' | jsonify }} }
+          },
+          {
+            "@type": "ScholarlyArticle",
+            "@id": {{ project_url | append: '#research' | jsonify }},
+            "url": {{ project_url | jsonify }},
+            "headline": {{ page.title | jsonify }},
+            "description": {{ page.description | jsonify }},
+            "abstract": {{ page.abstract | jsonify }},
+            "inLanguage": "en",
+            "image": {{ preview_url | jsonify }},
+            "mainEntityOfPage": { "@id": {{ project_url | jsonify }} },
+            "author": [
+              {% for researcher in page.research_authors %}
+              {
+                "@type": "Person",
+                "name": {{ researcher.name | jsonify }},
+                {% if researcher.scholar %}
+                "url": {{ researcher.scholar | jsonify }},
+                {% endif %}
+                "affiliation": [
+                  {% for affiliation in researcher.affiliations %}
+                  { "@id": {{ project_url | append: '#institution-' | append: affiliation | jsonify }} }{% unless forloop.last %},{% endunless %}
+                  {% endfor %}
+                ]
+              }{% unless forloop.last %},{% endunless %}
+              {% endfor %}
+            ]
+          }
+          {% for institution in page.institutions %},
+          {
+            "@type": "Organization",
+            "@id": {{ project_url | append: '#institution-' | append: forloop.index | jsonify }},
+            "name": {{ institution.name | jsonify }},
+            "url": {{ institution.url | jsonify }}
+          }
+          {% endfor %}
+        ]
+      }
+    </script>
     <link rel="icon" href="/static/genone/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/static/css/genone.css?v=20261130-15" />
     <script src="/static/genone/reconstruction-config.js" defer></script>
@@ -71,24 +215,14 @@ author_profile: false
         </div>
         <div class="authors">
           <ul class="author-list" aria-label="Authors">
-            <li><a href="https://scholar.google.com/citations?user=NAt3vgcAAAAJ&amp;hl=en" target="_blank" rel="noopener">Tianyu Liu</a><sup>1,2</sup></li>
-            <li><a href="https://scholar.google.com/citations?user=liaSLT8AAAAJ&amp;hl=en" target="_blank" rel="noopener">Kunming Luo</a><sup>1</sup></li>
-            <li><a href="https://scholar.google.com/citations?user=pgOy3m4AAAAJ&amp;hl=en" target="_blank" rel="noopener">Weitao Xiong</a><sup>3</sup></li>
-            <li><a href="https://scholar.google.com/citations?user=3SIkncUAAAAJ&amp;hl=en" target="_blank" rel="noopener">Yingshuang Zou</a><sup>1</sup></li>
-            <li><a href="https://scholar.google.com/citations?user=cRpteW4AAAAJ&amp;hl=en" target="_blank" rel="noopener">Jiahao Lu</a><sup>1</sup></li>
-            <li><a href="https://scholar.google.com/citations?user=yFe0g2wAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener">Jiayi Xu</a><sup>1,2</sup></li>
-            <li><a href="https://scholar.google.com/citations?user=Y8AU3RkAAAAJ&amp;hl=en" target="_blank" rel="noopener">Zekai Gu</a><sup>1</sup></li>
-            <li><a href="https://scholar.google.com/citations?user=YAdDCr0AAAAJ&amp;hl=en" target="_blank" rel="noopener">Haiping Wang</a><sup>1</sup></li>
-            <li><span>Wei Wu</span><sup>2</sup></li>
-            <li><a href="https://scholar.google.com/citations?user=gg51qZYAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener">Maosheng Ye</a><sup>2</sup></li>
-            <li><a href="https://scholar.google.com/citations?user=eLh6WMAAAAAJ&amp;hl=en" target="_blank" rel="noopener">Tongyi Cao</a><sup>2</sup></li>
-            <li><a href="https://scholar.google.com/citations?user=yRAHVcgAAAAJ&amp;hl=en" target="_blank" rel="noopener">Yuan Liu</a><sup>1,*</sup></li>
-            <li><a href="https://scholar.google.com/citations?user=XhyKVFMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Ping Tan</a><sup>1,*</sup></li>
+            {% for researcher in page.research_authors %}
+            <li>{% if researcher.scholar %}<a href="{{ researcher.scholar | escape }}" target="_blank" rel="noopener">{{ researcher.name }}</a>{% else %}<span>{{ researcher.name }}</span>{% endif %}<sup>{{ researcher.affiliations | join: ',' }}{% if researcher.corresponding %},*{% endif %}</sup></li>
+            {% endfor %}
           </ul>
           <p class="author-affiliations">
-            <span title="The Hong Kong University of Science and Technology"><sup>1</sup> HKUST</span>
-            <span><sup>2</sup> DeepRoute.AI</span>
-            <span title="Tsinghua University"><sup>3</sup> Tsinghua University</span>
+            {% for institution in page.institutions %}
+            <span title="{{ institution.name | escape }}"><sup>{{ forloop.index }}</sup> {{ institution.short_name }}</span>
+            {% endfor %}
             <span>* Corresponding authors</span>
           </p>
         </div>
@@ -145,27 +279,7 @@ author_profile: false
                   directly in the same token space.
                 </span>
               </summary>
-              <p class="abstract-text">
-                Multi-camera video generation is essential for driving world
-                models. However, existing methods typically generate a separate
-                video representation for each camera, repeatedly synthesizing
-                overlapping scene content while requiring additional mechanisms
-                to maintain cross-view consistency, which introduces substantial
-                redundancy and computational overhead. We present GenOne, a
-                generate once, render multiple views framework that replaces
-                separate camera-specific video representations with a compact,
-                unified global scene-token representation. By representing
-                shared scene content only once, GenOne greatly reduces the
-                number of tokens required for generation, decoupling the
-                generative cost from the number of output cameras. To achieve
-                this, we develop a scene tokenizer that consolidates
-                multi-camera videos into shared scene tokens, which can be
-                decoded into multiview videos. We further train a flow-matching
-                model to generate these global scene tokens for efficient
-                multiview video generation. Experiments demonstrate that GenOne
-                substantially accelerates multiview video generation with
-                competitive visual quality.
-              </p>
+              <p class="abstract-text">{{ page.abstract | escape }}</p>
             </details>
             <div
               class="method-stages"

@@ -1,5 +1,8 @@
 # main links links
 main:
+  - title: "GenOne"
+    url: /genone/
+
   - title: "Publications"
     url: /publications/
 
